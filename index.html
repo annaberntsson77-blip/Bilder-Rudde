@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Bildspel</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: sans-serif;
+      background: #f5f5f5;
+    }
+    img {
+      max-width: 90%;
+      max-height: 80vh;
+      margin: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .controls {
+      margin: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background: #007acc;
+      color: white;
+    }
+    button:hover {
+      background: #005f99;
+    }
+  </style>
+</head>
+<body>
+  <h1>Mitt Bildspel</h1>
+  <img id="slideshow" src="bilder/bild1.jpeg" alt="Bildspel">
+  
+  <div class="controls">
+    <button onclick="prevImage()">⬅️ Föregående</button>
+    <button onclick="nextImage()">Nästa ➡️</button>
+  </div>
+
+  <script>
+    // Lista över bilder (lägg in rätt filnamn här!)
+    const images = [
+      "bilder/bild1.jpeg",
+      "bilder/bild2.jpeg",
+      "bilder/bild3.jpeg"
+    ];
+    let current = 0;
+    const slideshow = document.getElementById("slideshow");
+
+    function showImage(index) {
+      slideshow.src = images[index];
+    }
+
+    function nextImage() {
+      current = (current + 1) % images.length;
+      showImage(current);
+    }
+
+    function prevImage() {
+      current = (current - 1 + images.length) % images.length;
+      showImage(current);
+    }
+  </script>
+</body>
+</html>
